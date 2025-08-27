@@ -3,463 +3,494 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Report: Al-Air Batteries for Drones</title>
+    <title>Comprehensive Review of Ceramic Additive Manufacturing</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Calm Harmony -->
-    <!-- Application Structure Plan: The SPA uses a thematic, top-down structure rather than mirroring the report's linear format. It starts with a high-level "Why Al-Air?" section featuring a comparative chart for immediate impact. It then flows into the core "Degradation Dilemma" using an interactive diagram to make complex chemical processes digestible. The "Path Forward" section uses tabs to separate material science solutions from computational intelligence (Modeling & AI/ML), allowing users to focus on their area of interest. This structure guides the user from the value proposition to the problems, and finally to the solutions, creating a logical and user-friendly narrative. Key interactions include chart tooltips, clickable diagrams to reveal contextual info, and filters for AI applications, promoting exploration over passive reading. -->
-    <!-- Visualization & Content Choices: 
-        - Report Info: Al-Air vs. Li-ion performance metrics. Goal: Compare. Viz: Bar Chart. Interaction: Hover tooltips. Justification: A bar chart provides the most direct and universally understood visual comparison of quantitative data. Library: Chart.js.
-        - Report Info: Degradation mechanisms (Anode Corrosion, Electrolyte Issues, Cathode Kinetics). Goal: Organize & Explain. Viz: Interactive Diagram. Method: HTML/CSS/JS. Interaction: Click to reveal details. Justification: Transforms a dense, textual topic into an engaging, explorable element, improving comprehension and retention.
-        - Report Info: Multiscale modeling levels. Goal: Explain a complex hierarchy. Viz: Interactive Diagram. Method: HTML/CSS/JS. Interaction: Click to reveal scale-specific info. Justification: Simplifies an abstract concept by visualizing its hierarchical structure and allowing users to learn piece by piece.
-        - Report Info: AI/ML applications. Goal: Organize & Inform. Viz: Filterable List. Method: HTML/JS. Interaction: Filter buttons. Justification: Allows users to quickly find applications relevant to their specific interests (e.g., predictive maintenance) from a larger dataset.
-    -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f7f4;
-            color: #3a3a3a;
+            font-family: 'Lato', sans-serif;
+            background-color: #fdfdfd;
+            color: #333;
         }
-        .nav-link {
-            transition: all 0.3s ease;
+        .heading-font {
+            font-family: 'Merriweather', serif;
+        }
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5rem 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .slide:nth-child(even) {
+            background-color: #f7f9fb;
+        }
+        .slide:last-child {
+            border-bottom: none;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            border: 1px solid #e0e0e0;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .accent-color {
+            color: #1a535c;
+        }
+        .accent-bg {
+            background-color: #1a535c;
+        }
+        .table-header {
+            background-color: #f1f5f9;
+            font-weight: bold;
+        }
+        .timeline-item {
             position: relative;
+            padding-left: 30px;
+            border-left: 2px solid #1a535c;
         }
-        .nav-link:after {
-            content: '';
+        .timeline-dot {
             position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #4f46e5;
-            transition: width 0.3s ease;
-        }
-        .nav-link.active:after, .nav-link:hover:after {
-            width: 100%;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 300px;
-            max-height: 400px;
-        }
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 400px;
-            }
-        }
-        .tab-btn.active {
-            border-color: #4f46e5;
-            background-color: #eef2ff;
-            color: #4f46e5;
-        }
-        .degradation-path.active {
-            transform: scale(1.05);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            border-color: #4f46e5;
-        }
-        .fade-in {
-            animation: fadeIn 0.5s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .filter-btn.active {
-            background-color: #4f46e5;
-            color: white;
+            left: -9px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background-color: #1a535c;
+            border-radius: 50%;
         }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- Header & Navigation -->
-    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <h1 class="text-xl md:text-2xl font-bold text-gray-800">Al-Air Batteries for Drones</h1>
-            <div class="hidden md:flex space-x-8">
-                <a href="#overview" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Overview</a>
-                <a href="#performance" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Performance</a>
-                <a href="#challenges" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Challenges</a>
-                <a href="#solutions" class="nav-link text-gray-600 hover:text-gray-900 font-medium">The Path Forward</a>
-            </div>
-            <div class="md:hidden">
-                <select id="mobile-nav" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
-                    <option value="#overview">Overview</option>
-                    <option value="#performance">Performance</option>
-                    <option value="#challenges">Challenges</option>
-                    <option value="#solutions">The Path Forward</option>
-                </select>
-            </div>
-        </nav>
-    </header>
-
-    <main class="container mx-auto px-6 py-8 md:py-12">
-
-        <!-- Section: Overview -->
-        <section id="overview" class="mb-16 md:mb-24 text-center scroll-mt-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">A Paradigm Shift for Drone Endurance</h2>
-            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-8">
-                Aluminum-Air (Al-air) batteries represent a transformative leap in energy storage for unmanned aerial vehicles (UAVs). By leveraging a reaction between aluminum and atmospheric oxygen, they offer a vastly superior energy density compared to traditional Lithium-ion batteries, unlocking unprecedented flight durations and new mission capabilities for drones.
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                    <h3 class="text-4xl font-bold text-indigo-600 mb-2">~3x</h3>
-                    <p class="text-gray-600 font-medium">Increase in Flight Time</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                    <h3 class="text-4xl font-bold text-indigo-600 mb-2">>8000</h3>
-                    <p class="text-gray-600 font-medium">Wh/kg Theoretical Energy</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                    <h3 class="text-4xl font-bold text-indigo-600 mb-2">&lt;10%</h3>
-                    <p class="text-gray-600 font-medium">Packaging Overhead</p>
-                </div>
+    <main>
+        <!-- Slide 1: Title -->
+        <section class="slide text-center">
+            <div class="max-w-5xl">
+                <h1 class="heading-font text-5xl md:text-7xl font-bold accent-color">Ceramic Additive Manufacturing</h1>
+                <p class="text-xl md:text-2xl text-gray-600 mt-4">A Comprehensive Review of Processes, Material Challenges, and Industrial Applications</p>
             </div>
         </section>
 
-        <!-- Section: Performance -->
-        <section id="performance" class="mb-16 md:mb-24 scroll-mt-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center">Demonstrated Performance Leap</h2>
-            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12 text-center">
-                The theoretical advantages of Al-air batteries translate into real-world performance gains. This chart compares an optimized micro Al-air battery (mAAB) with a standard commercial micro Lithium-ion battery (mLIB) in a direct flight test on an identical drone platform, showcasing a dramatic improvement in endurance.
-            </p>
-            <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg border border-gray-200">
-                <div class="chart-container">
-                    <canvas id="performanceChart"></canvas>
-                </div>
+        <!-- Slide 2: Outline -->
+        <section class="slide">
+            <div class="max-w-4xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">Presentation Outline</h2>
+                <ol class="list-decimal list-inside text-xl space-y-3 text-gray-700">
+                    <li>Introduction: The Challenge & The AM Solution</li>
+                    <li>Historical Evolution of Additive Manufacturing</li>
+                    <li>Classification of Ceramic AM Processes</li>
+                    <li>Indirect Methods: Vat Photopolymerization (VPP)</li>
+                    <li>Indirect Methods: Binder Jetting (BJT)</li>
+                    <li>Indirect Methods: Material Extrusion (MEX)</li>
+                    <li>Indirect Methods: Sheet Lamination (SHL)</li>
+                    <li>Direct Methods: Powder Bed Fusion (PBF)</li>
+                    <li>Direct Methods: Directed Energy Deposition (DED)</li>
+                    <li>The Critical Role of Post-Processing</li>
+                    <li>Comparative Analysis of AM Techniques</li>
+                    <li>Summary, Key Challenges & Future Outlook</li>
+                </ol>
             </div>
         </section>
 
-        <!-- Section: Challenges -->
-        <section id="challenges" class="mb-16 md:mb-24 scroll-mt-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center">The Degradation Dilemma</h2>
-            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12 text-center">
-                As primary (non-rechargeable) cells, the main challenge for Al-air batteries is not cycle life, but maximizing efficiency during a single use. This involves overcoming several key degradation pathways that consume materials and reduce performance. Click on each pathway to learn more.
-            </p>
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
-                <div class="lg:col-span-2 flex flex-col space-y-4">
-                    <div id="path-anode" class="degradation-path bg-white p-6 rounded-xl shadow-md border-2 border-transparent cursor-pointer transition-all duration-300">
-                        <h3 class="text-xl font-semibold text-gray-800">1. Anode Corrosion</h3>
-                        <p class="text-sm text-gray-500 mt-1">Parasitic reactions consume the aluminum anode without generating power.</p>
+        <!-- Slide 3: The Ceramic Challenge -->
+        <section class="slide">
+            <div class="max-w-6xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">1.1 The Ceramic Conundrum: Understanding the Difficulty</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card text-center">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Extreme Melting Points</h3>
+                        <p class="text-lg text-gray-700">Ceramics possess exceptionally high melting temperatures (e.g., Al₂O₃: 2045°C), making direct melting processes energy-intensive and technically demanding.</p>
                     </div>
-                    <div id="path-electrolyte" class="degradation-path bg-white p-6 rounded-xl shadow-md border-2 border-transparent cursor-pointer transition-all duration-300">
-                        <h3 class="text-xl font-semibold text-gray-800">2. Electrolyte Degradation</h3>
-                        <p class="text-sm text-gray-500 mt-1">Consumption of key ions and risk of leakage or dry-out.</p>
+                    <div class="card text-center">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Inherent Brittleness</h3>
+                        <p class="text-lg text-gray-700">Strong covalent and ionic bonds result in low fracture toughness. This makes ceramics highly susceptible to cracking from thermal stresses induced during AM.</p>
                     </div>
-                    <div id="path-cathode" class="degradation-path bg-white p-6 rounded-xl shadow-md border-2 border-transparent cursor-pointer transition-all duration-300">
-                        <h3 class="text-xl font-semibold text-gray-800">3. Cathode Kinetics</h3>
-                        <p class="text-sm text-gray-500 mt-1">Sluggish oxygen reduction limits power output and efficiency.</p>
-                    </div>
-                </div>
-                <div class="lg:col-span-3 bg-white p-6 md:p-8 rounded-xl shadow-lg border border-gray-200 min-h-[300px]">
-                    <div id="degradation-details">
-                        <!-- Content will be dynamically inserted here -->
+                    <div class="card text-center">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Complex Traditional Processing</h3>
+                        <p class="text-lg text-gray-700">Conventional methods are multi-stage, involving costly tooling, molding, and machining. Achieving complex, net-shape parts is a significant engineering hurdle.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section: Solutions -->
-        <section id="solutions" class="scroll-mt-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 text-center">The Path Forward: Solutions & Future Tech</h2>
-            <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-12 text-center">
-                Overcoming Al-air's challenges requires an interdisciplinary approach, combining advances in material science with the power of computational intelligence to design better batteries and manage them more effectively.
-            </p>
-            
-            <div class="w-full max-w-4xl mx-auto">
-                <div class="mb-8 flex justify-center border-b border-gray-200">
-                    <button class="tab-btn flex-1 py-3 px-4 font-medium text-gray-600 border-b-2 border-transparent transition-colors" data-tab="materials">Material & Electrochemical Solutions</button>
-                    <button class="tab-btn flex-1 py-3 px-4 font-medium text-gray-600 border-b-2 border-transparent transition-colors" data-tab="computational">Computational Intelligence</button>
+        <!-- Slide 4: The AM Solution -->
+        <section class="slide">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="heading-font text-4xl font-bold mb-6">1.2 The AM Solution: Key Advantages</h2>
+                    <ul class="list-disc list-inside text-xl space-y-4 text-gray-700">
+                        <li><strong>Geometric Freedom:</strong> Enables the fabrication of complex internal channels, lattice structures, and functionally graded materials that are impossible with traditional methods.</li>
+                        <li><strong>Tool-less Production:</strong> Eliminates the need for expensive and time-consuming molds, making it ideal for prototypes and customized, low-volume production.</li>
+                        <li><strong>Material Efficiency:</strong> As an additive process, it significantly reduces material waste compared to subtractive machining.</li>
+                        <li><strong>Consolidation of Parts:</strong> Allows for the combination of multiple components into a single, complex part, reducing assembly time and potential points of failure.</li>
+                    </ul>
                 </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1617975203920-184148e1b65a?q=80&w=2070&auto=format&fit=crop" alt="3D printed ceramic part" class="rounded-lg object-cover w-full h-auto">
+                </div>
+            </div>
+        </section>
 
-                <div id="tab-content-materials" class="tab-content">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                            <h4 class="font-semibold text-lg mb-2 text-indigo-700">Anode Additives</h4>
-                            <p class="text-gray-600">Introducing materials like Zinc Oxide (ZnO) or surfactants to form a protective layer on the aluminum, reducing self-corrosion while maintaining performance.</p>
-                        </div>
-                        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                            <h4 class="font-semibold text-lg mb-2 text-indigo-700">Polymer-Hosted Electrolytes</h4>
-                            <p class="text-gray-600">Using polymer hosts (e.g., PVA) to encapsulate the liquid electrolyte, preventing leakage and dry-out while maintaining high ionic conductivity.</p>
-                        </div>
-                        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                            <h4 class="font-semibold text-lg mb-2 text-indigo-700">Advanced Cathode Design</h4>
-                            <p class="text-gray-600">Employing materials like Nickel (Ni) foam and KJ carbon for better conductivity, and catalysts like MnO₂ to speed up the oxygen reduction reaction.</p>
-                        </div>
+        <!-- Slide 5: Historical Evolution -->
+        <section class="slide">
+            <div class="max-w-4xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">2. Historical Evolution of Additive Manufacturing</h2>
+                <div class="space-y-8">
+                    <div class="timeline-item"><div class="timeline-dot"></div><p><strong class="accent-color">1981:</strong> Initial patent for photopolymer rapid prototyping process.</p></div>
+                    <div class="timeline-item"><div class="timeline-dot"></div><p><strong class="accent-color">1988:</strong> Introduction of digital slicing and the SLA file format.</p></div>
+                    <div class="timeline-item"><div class="timeline-dot"></div><p><strong class="accent-color">1992:</strong> The Fused Deposition Modeling (FDM) patent is accepted.</p></div>
+                    <div class="timeline-item"><div class="timeline-dot"></div><p><strong class="accent-color">1995:</strong> First applications of 3D printing in biomedicine emerge.</p></div>
+                    <div class="timeline-item"><div class="timeline-dot"></div><p><strong class="accent-color">2005:</strong> Creation of the first open-source 3D printers through the RepRap project, democratizing the technology.</p></div>
+                    <div class="timeline-item"><div class="timeline-dot"></div><p><strong class="accent-color">2009:</strong> Printing of the first blood vessel, highlighting medical potential.</p></div>
+                    <div class="timeline-item"><div class="timeline-dot"></div><p><strong class="accent-color">2014 onwards:</strong> Rapid expansion into industrial applications, including printing houses, food, and advanced aerospace parts.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Classification -->
+        <section class="slide">
+             <div class="max-w-6xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">3. Classification of Ceramic AM Processes</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card">
+                        <h3 class="heading-font text-2xl accent-color mb-3">Direct (Single-Step)</h3>
+                        <p class="mb-4 text-gray-600">Shaping and consolidation occur simultaneously.</p>
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li><strong>L-PBF:</strong> Full melting of powder.</li>
+                            <li><strong>DED:</strong> Melts powder as it's deposited.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3 class="heading-font text-2xl accent-color mb-3">Indirect (Multi-Step)</h3>
+                        <p class="mb-4 text-gray-600">A "green" part is printed, then requires post-processing.</p>
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li><strong>VPP:</strong> Curing a ceramic-filled resin.</li>
+                            <li><strong>BJT:</strong> Binding powder with a liquid agent.</li>
+                            <li><strong>MEX:</strong> Extruding a ceramic-filled filament/paste.</li>
+                            <li><strong>SHL:</strong> Laminating and cutting sheets.</li>
+                        </ul>
+                    </div>
+                    <div class="card md:col-span-2 lg:col-span-1">
+                        <h3 class="heading-font text-2xl accent-color mb-3">Negative AM</h3>
+                        <p class="mb-4 text-gray-600">An inverse method using sacrificial molds.</p>
+                        <p class="text-lg">An AM machine prints a polymer mold, which is filled with ceramic slurry and later burned away.</p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div id="tab-content-computational" class="tab-content hidden">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                            <h3 class="text-2xl font-semibold mb-4 text-center">Multiscale Modeling</h3>
-                            <p class="text-gray-600 mb-6 text-center">A key research opportunity to build comprehensive models that connect phenomena across all scales, from atoms to the full battery pack, for more precise, physics-informed design.</p>
-                            <div class="space-y-4">
-                                <div class="bg-white p-4 rounded-lg shadow-sm border">
-                                    <h4 class="font-semibold text-indigo-700">Microstructure Models</h4>
-                                    <p class="text-sm text-gray-600">Analyze particle packing and ion pathways.</p>
-                                </div>
-                                <div class="bg-white p-4 rounded-lg shadow-sm border">
-                                    <h4 class="font-semibold text-indigo-700">Macrohomogeneous Models</h4>
-                                    <p class="text-sm text-gray-600">Unravel thermodynamics and transport in electrodes.</p>
-                                </div>
-                                <div class="bg-white p-4 rounded-lg shadow-sm border">
-                                    <h4 class="font-semibold text-indigo-700">Macroscale Models</h4>
-                                    <p class="text-sm text-gray-600">Simulate heat, stress, and electron flow at the pack level.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-semibold mb-4 text-center">AI / Machine Learning</h3>
-                            <p class="text-gray-600 mb-6 text-center">Using AI to accelerate discovery, optimize design, and enable predictive maintenance for drone batteries.</p>
-                            <div class="flex flex-wrap justify-center gap-2 mb-4">
-                                <button class="filter-btn text-sm px-3 py-1 rounded-full bg-gray-200 text-gray-700 transition" data-filter="all">All</button>
-                                <button class="filter-btn text-sm px-3 py-1 rounded-full bg-gray-200 text-gray-700 transition" data-filter="prediction">Prediction</button>
-                                <button class="filter-btn text-sm px-3 py-1 rounded-full bg-gray-200 text-gray-700 transition" data-filter="maintenance">Maintenance</button>
-                                <button class="filter-btn text-sm px-3 py-1 rounded-full bg-gray-200 text-gray-700 transition" data-filter="design">Design</button>
-                            </div>
-                            <div id="ai-list" class="space-y-3 max-h-64 overflow-y-auto pr-2">
-                                <!-- AI items will be dynamically inserted here -->
-                            </div>
-                        </div>
+        <!-- Slide 7: VPP -->
+        <section class="slide">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="heading-font text-4xl font-bold mb-4">4. Vat Photopolymerization (VPP)</h2>
+                    <p class="text-xl mb-4 text-gray-700">VPP techniques (SLA, DLP) use light to selectively cure a liquid photopolymer resin loaded with ceramic particles. This creates a "green" part composed of ceramic particles held in a polymer matrix.</p>
+                    <div class="card text-lg mt-6">
+                        <p><strong class="accent-color">Process:</strong> A UV laser (SLA) or digital projector (DLP) scans the resin surface, solidifying one layer at a time.</p>
+                        <p><strong class="accent-color">Feedstock:</strong> A highly-loaded ceramic slurry (45-55 vol%) with low viscosity (typically < 3 Pa·s) is critical for printability and final part density.</p>
+                        <p><strong class="text-red-700">Key Challenge:</strong> Managing the rheology of the slurry and ensuring uniform particle dispersion to prevent defects.</p>
                     </div>
                 </div>
+                <div class="flex justify-center">
+                    <img src="https://www.researchgate.net/publication/333796585/figure/fig1/AS:769062369325056@1560372861053/Schematic-of-the-stereolithography-SLA-process.jpg" alt="SLA Process Diagram" class="rounded-lg shadow-xl object-cover h-auto w-full max-w-md" onerror="this.src='https://placehold.co/600x400/e9ecef/212529?text=SLA+Diagram'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: BJT -->
+        <section class="slide">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                 <div class="flex justify-center order-last md:order-first">
+                    <img src="https://i.ytimg.com/vi/CJ05_k_V-TA/maxresdefault.jpg" alt="Binder Jetting Diagram" class="rounded-lg shadow-xl object-cover h-auto w-full max-w-md" onerror="this.src='https://placehold.co/600x400/e9ecef/212529?text=BJT+Diagram'">
+                </div>
+                <div>
+                    <h2 class="heading-font text-4xl font-bold mb-4">5. Binder Jetting (BJT)</h2>
+                    <p class="text-xl mb-4 text-gray-700">An inkjet printhead selectively deposits a liquid binder onto a bed of ceramic powder, "gluing" particles together layer by layer. The surrounding powder supports the structure during printing.</p>
+                    <div class="card text-lg mt-6">
+                        <p><strong class="accent-color">Process:</strong> A roller spreads a thin powder layer, the printhead deposits binder, and the build platform lowers. This repeats until the part is complete.</p>
+                        <p><strong class="accent-color">Advantages:</strong> No need for dedicated support structures, allowing for high geometric complexity and efficient packing of multiple parts in one build.</p>
+                        <p><strong class="text-red-700">Key Challenge:</strong> The "green" parts have low strength and high porosity, requiring very careful handling and post-processing to achieve desired mechanical properties.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: MEX -->
+        <section class="slide">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="heading-font text-4xl font-bold mb-4">6. Material Extrusion (MEX)</h2>
+                    <p class="text-xl mb-4 text-gray-700">Also known as Fused Deposition of Ceramics (FDC) or Robocasting. A filament or paste, heavily loaded with ceramic particles within a polymer binder, is extruded through a nozzle to build the part.</p>
+                    <div class="card text-lg mt-6">
+                        <p><strong class="accent-color">Process:</strong> The feedstock is heated to a viscous state and deposited layer by layer. The material solidifies upon cooling.</p>
+                        <p><strong class="accent-color">Feedstock:</strong> Can be a pre-made filament (ceramic powder + thermoplastic binder) or a paste-like ink (ceramic powder + liquid binder + additives).</p>
+                        <p><strong class="text-red-700">Key Challenge:</strong> Achieving strong interlayer bonding to prevent delamination. Resolution is limited by the nozzle diameter.</p>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <img src="https://5.imimg.com/data5/SELLER/Default/2023/2/XU/QG/VT/1539211/fdm-3d-printing-500x500.jpg" alt="Material Extrusion (FDM)" class="rounded-lg shadow-xl object-cover h-auto w-full max-w-md" onerror="this.src='https://placehold.co/600x400/e9ecef/212529?text=MEX+Diagram'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: SHL -->
+        <section class="slide">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center order-last md:order-first">
+                    <img src="https://www.isik-technology.com/wp-content/uploads/2021/04/laminated-object-manufacturing.jpg" alt="Sheet Lamination" class="rounded-lg shadow-xl object-contain h-auto w-full max-w-lg" onerror="this.src='https://placehold.co/600x400/e9ecef/212529?text=SHL+Diagram'">
+                </div>
+                <div>
+                    <h2 class="heading-font text-4xl font-bold mb-4">7. Sheet Lamination (SHL)</h2>
+                    <p class="text-xl mb-4 text-gray-700">Also known as Laminated Object Manufacturing (LOM). Parts are built by stacking and bonding layers of ceramic-filled tape or "green sheets," which are then cut to shape, typically with a laser.</p>
+                    <div class="card text-lg mt-6">
+                        <p><strong class="accent-color">Process:</strong> A roller positions a sheet of material, it is bonded to the layer below (e.g., by heat), and a laser cuts the 2D pattern. The excess material provides support.</p>
+                        <p><strong class="accent-color">Advantages:</strong> Relatively fast for large parts and produces low residual stress due to the absence of large thermal gradients during building.</p>
+                        <p><strong class="text-red-700">Key Challenge:</strong> Limited to simpler geometries, especially internal features. Waste removal can be difficult, and delamination between layers is a concern.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 11: PBF -->
+        <section class="slide">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="heading-font text-4xl font-bold mb-4">8. Powder Bed Fusion (PBF)</h2>
+                    <p class="text-xl mb-4 text-gray-700">A high-energy laser selectively fuses or melts ceramic powder in a heated bed. This is a direct AM method capable of producing high-performance parts.</p>
+                    <div class="card text-lg mt-6">
+                        <p><strong class="accent-color">SLS (Indirect):</strong> Sintering binds particles together, often with a polymer coating. Needs post-sintering to reach full density. Allows processing of materials with very high melting points.</p>
+                        <p><strong class="accent-color">L-PBF (Direct):</strong> Fully melts the powder, achieving near-full density in a single step. Produces strong parts but requires careful management of thermal gradients to prevent cracking.</p>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                     <img src="https://www.hubs.com/guides/wp-content/uploads/2020/07/sls-process.gif" alt="SLS Process" class="rounded-lg shadow-xl object-contain h-auto w-full max-w-lg" onerror="this.src='https://placehold.co/600x400/e9ecef/212529?text=PBF+Diagram'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: DED -->
+        <section class="slide">
+            <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+                <div class="flex justify-center order-last md:order-first">
+                    <img src="https://www.researchgate.net/publication/340578643/figure/fig1/AS:879321013444610@1586656209581/Schematic-of-DED-process.jpg" alt="DED Process" class="rounded-lg shadow-xl object-contain h-auto w-full max-w-lg" onerror="this.src='https://placehold.co/600x400/e9ecef/212529?text=DED+Diagram'">
+                </div>
+                <div>
+                    <h2 class="heading-font text-4xl font-bold mb-4">9. Directed Energy Deposition (DED)</h2>
+                    <p class="text-xl mb-4 text-gray-700">A nozzle, often mounted on a multi-axis arm, delivers a stream of ceramic powder directly into a melt pool created by a focused energy source (e.g., a laser).</p>
+                    <div class="card text-lg mt-6">
+                        <p><strong class="accent-color">Process:</strong> The material is melted as it is deposited, allowing for the creation of large parts or the repair of existing components.</p>
+                        <p><strong class="accent-color">Advantages:</strong> High deposition rates, ability to create large structures, and potential for creating functionally graded materials by changing the powder feed during the process.</p>
+                        <p><strong class="text-red-700">Key Challenge:</strong> Lower resolution and poorer surface finish compared to powder bed methods. High thermal gradients can cause significant residual stress.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Post-Processing -->
+        <section class="slide">
+            <div class="max-w-6xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">10. The Critical Role of Post-Processing</h2>
+                <p class="text-center text-xl max-w-4xl mx-auto mb-12 text-gray-700">For most ceramic AM methods (indirect), the printed "green" part is only an intermediate stage. Post-processing is essential to develop the final material properties.</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Debinding</h3>
+                        <p class="text-lg text-gray-700">The careful thermal or solvent-based removal of the polymer binder from the green part. If done too quickly, this step can create defects like cracks or distortion.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Sintering</h3>
+                        <p class="text-lg text-gray-700">The part is heated to a very high temperature (below melting). This causes the ceramic particles to fuse and densify, making the part strong. This step also causes significant, but predictable, shrinkage (up to 35%).</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Infiltration / Pressing</h3>
+                        <p class="text-lg text-gray-700">Optional steps to remove any remaining porosity. Methods like Hot Isostatic Pressing (HIP) can achieve nearly 100% density and maximum strength.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Applications -->
+        <section class="slide">
+            <div class="w-full max-w-7xl">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">Selected Applications of AM Ceramics</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1554224155-169544351720?q=80&w=2070&auto=format&fit=crop" class="w-full h-48 object-cover rounded-md mb-4" alt="Biomedical implant">
+                        <h3 class="heading-font text-2xl accent-color mb-2">Biomedical</h3>
+                        <p class="text-gray-700">Custom bone scaffolds (Hydroxyapatite), dental crowns (Zirconia), and patient-specific implants with controlled porosity for better bone integration.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1614713502625-3165b938151f?q=80&w=1974&auto=format&fit=crop" class="w-full h-48 object-cover rounded-md mb-4" alt="Aerospace component">
+                        <h3 class="heading-font text-2xl accent-color mb-2">Aerospace & Defense</h3>
+                        <p class="text-gray-700">Lightweight structures, heat exchangers, and rocket parts. Materials like Silicon Carbide (SiC) are used for components needing high-temperature stability.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c7c35234657?q=80&w=2070&auto=format&fit=crop" class="w-full h-48 object-cover rounded-md mb-4" alt="Electronics">
+                        <h3 class="heading-font text-2xl accent-color mb-2">Electronics & Energy</h3>
+                        <p class="text-gray-700">Used to make dielectric substrates, piezoelectric sensors, and components for solid oxide fuel cells. Also used for creating complex ceramic tools for casting metal parts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Mechanical Properties -->
+        <section class="slide">
+            <div class="max-w-6xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">Mechanical Properties: AM vs. Conventional</h2>
+                <p class="text-center text-xl max-w-4xl mx-auto mb-12 text-gray-700">A key goal of AM is to produce parts with mechanical properties comparable to those made by traditional methods. Here is a comparison for high-performance ceramics.</p>
+                <div class="card overflow-x-auto">
+                    <table class="w-full text-left text-lg">
+                        <thead>
+                            <tr class="table-header">
+                                <th class="p-4">Material</th>
+                                <th class="p-4">Flexural Strength (MPa) - Conventional</th>
+                                <th class="p-4">Flexural Strength (MPa) - AM</th>
+                                <th class="p-4">Fracture Toughness (MPa·m¹/²) - Conventional</th>
+                                <th class="p-4">Fracture Toughness (MPa·m¹/²) - AM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-t">
+                                <td class="p-4 font-semibold">Al₂O₃</td>
+                                <td class="p-4">310-379</td>
+                                <td class="p-4">427</td>
+                                <td class="p-4">4.5</td>
+                                <td class="p-4">-</td>
+                            </tr>
+                            <tr class="border-t">
+                                <td class="p-4 font-semibold">ZrO₂</td>
+                                <td class="p-4">900</td>
+                                <td class="p-4">731</td>
+                                <td class="p-4">13.0</td>
+                                <td class="p-4">-</td>
+                            </tr>
+                            <tr class="border-t">
+                                <td class="p-4 font-semibold">SiSiC</td>
+                                <td class="p-4">350</td>
+                                <td class="p-4">123-150</td>
+                                <td class="p-4">4.0</td>
+                                <td class="p-4">-</td>
+                            </tr>
+                            <tr class="border-t">
+                                <td class="p-4 font-semibold">Si₃N₄</td>
+                                <td class="p-4">679-896</td>
+                                <td class="p-4">597-613</td>
+                                <td class="p-4">5.0-8.0</td>
+                                <td class="p-4">4.0-7.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="mt-4 text-sm text-gray-600">*Data sourced from Table 3 in Dadkhah et al. (2023). AM properties are highly dependent on the specific process and parameters used.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16-19: Comparative Analysis -->
+        <section class="slide">
+            <div class="max-w-7xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">11. Comparative Analysis of AM Techniques</h2>
+                <div class="card overflow-x-auto">
+                    <table class="w-full text-left text-base">
+                        <thead>
+                            <tr class="table-header">
+                                <th class="p-3">Technique</th>
+                                <th class="p-3">Layer Formation</th>
+                                <th class="p-3">Typical Resolution</th>
+                                <th class="p-3">Surface Finish</th>
+                                <th class="p-3">Strengths</th>
+                                <th class="p-3">Weaknesses</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-t">
+                                <td class="p-3 font-semibold">VPP (SLA/DLP)</td>
+                                <td class="p-3">Photopolymerization</td>
+                                <td class="p-3">High (< 25 µm)</td>
+                                <td class="p-3">Excellent</td>
+                                <td class="p-3">Highest accuracy & finish, complex geometries.</td>
+                                <td class="p-3">Requires slurry, extensive post-processing, limited part size.</td>
+                            </tr>
+                            <tr class="border-t">
+                                <td class="p-3 font-semibold">BJT</td>
+                                <td class="p-3">Binder Bonding</td>
+                                <td class="p-3">High (< 50 µm)</td>
+                                <td class="p-3">Good</td>
+                                <td class="p-3">No supports needed, scalable, material agnostic.</td>
+                                <td class="p-3">Weak green parts, high porosity, long post-processing.</td>
+                            </tr>
+                            <tr class="border-t">
+                                <td class="p-3 font-semibold">MEX (FDM)</td>
+                                <td class="p-3">Extrusion</td>
+                                <td class="p-3">Low (50-200 µm)</td>
+                                <td class="p-3">Fair</td>
+                                <td class="p-3">Low cost, easy to operate, good for composites.</td>
+                                <td class="p-3">Rough surface, layer adhesion issues, low accuracy.</td>
+                            </tr>
+                            <tr class="border-t">
+                                <td class="p-3 font-semibold">SHL (LOM)</td>
+                                <td class="p-3">Sheet Lamination</td>
+                                <td class="p-3">Medium (~50 µm)</td>
+                                <td class="p-3">Poor</td>
+                                <td class="p-3">Fast, low thermal stress, no supports needed.</td>
+                                <td class="p-3">Limited geometry, delamination risk, waste material.</td>
+                            </tr>
+                            <tr class="border-t">
+                                <td class="p-3 font-semibold">PBF (SLS/L-PBF)</td>
+                                <td class="p-3">Powder Fusion</td>
+                                <td class="p-3">Good (80-250 µm)</td>
+                                <td class="p-3">Fair to Good</td>
+                                <td class="p-3">Strong parts (esp. L-PBF), no debinding needed.</td>
+                                <td class="p-3">High temperature, cracking risk, residual porosity (SLS).</td>
+                            </tr>
+                             <tr class="border-t">
+                                <td class="p-3 font-semibold">DED</td>
+                                <td class="p-3">Material Deposition</td>
+                                <td class="p-3">Very Low (> 500 µm)</td>
+                                <td class="p-3">Poor</td>
+                                <td class="p-3">Large parts, high build rate, repair applications.</td>
+                                <td class="p-3">Rough surface, high thermal gradients, limited geometries.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 20: Summary & Challenges -->
+        <section class="slide">
+            <div class="max-w-6xl w-full">
+                <h2 class="heading-font text-4xl font-bold text-center mb-12">12. Summary & Key Challenges</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Process Summary</h3>
+                        <p class="text-lg text-gray-700">Ceramic AM offers a powerful suite of tools to overcome traditional manufacturing limits. Indirect methods like VPP and BJT offer high precision but require extensive post-processing. Direct methods like L-PBF and DED produce strong parts quickly but face challenges with thermal management. The choice of process depends entirely on the application's requirements for precision, strength, size, and cost.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="heading-font text-2xl accent-color mb-4">Overarching Challenges</h3>
+                        <ul class="list-disc list-inside text-lg space-y-2 text-gray-700">
+                            <li><strong>Porosity & Defects:</strong> Voids between layers or within the material severely degrade mechanical properties.</li>
+                            <li><strong>Shrinkage & Warpage:</strong> Significant and non-uniform shrinkage during sintering can lead to distortion and cracking.</li>
+                            <li><strong>Anisotropy:</strong> Layer-by-layer fabrication can result in mechanical properties that differ based on the build direction.</li>
+                             <li><strong>Scalability:</strong> Printing large, defect-free ceramic parts remains a major industrial challenge.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 21: Q&A -->
+        <section class="slide">
+            <div class="text-center">
+                <h2 class="heading-font text-6xl font-bold">Questions?</h2>
+                <p class="text-2xl text-gray-600 mt-4">Thank you for your attention.</p>
             </div>
         </section>
 
     </main>
-
-    <footer class="bg-gray-800 text-white mt-16">
-        <div class="container mx-auto px-6 py-4 text-center text-gray-400 text-sm">
-            <p>Interactive report generated from public research on Al-Air battery technology for UAVs.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            
-            // --- Data ---
-            const degradationData = {
-                'path-anode': {
-                    title: 'Anode Corrosion Details',
-                    description: 'The aluminum anode reacts directly with water in the alkaline electrolyte, producing hydrogen gas (H₂). This parasitic reaction consumes the "fuel" of the battery without generating useful electrical current. It directly reduces anode utilization and overall battery efficiency.',
-                    equation: '2Al + 6H₂O + 2OH⁻ → 2Al(OH)₄⁻ + 3H₂'
-                },
-                'path-electrolyte': {
-                    title: 'Electrolyte Degradation Details',
-                    description: 'During high-power discharge, hydroxide (OH⁻) ions are consumed faster than they are regenerated, reducing electrolyte effectiveness. Additionally, exposure to CO₂ in the air can form carbonates, further reducing ionic conductivity. Liquid electrolytes also pose a leakage and dry-out risk.',
-                    equation: 'OH⁻ consumption & CO₂ reaction'
-                },
-                'path-cathode': {
-                    title: 'Cathode Kinetics Details',
-                    description: 'The speed of the Oxygen Reduction Reaction (ORR) at the air-cathode is naturally slow. This sluggishness acts as a bottleneck, limiting the battery\'s power output (rate capability) and contributing to lower overall efficiency. Improving this reaction is key to unlocking higher performance.',
-                    equation: 'O₂ + 2H₂O + 4e⁻ → 4OH⁻ (slow)'
-                }
-            };
-
-            const aiApplications = [
-                { category: 'prediction', title: 'Performance Prediction', description: 'Using XGB and ANN models to predict polarization, corrosion current, and impedance.' },
-                { category: 'design', title: 'Material Discovery', description: 'Employing GCNN and GANs to identify new electrode materials with high charge capacity or voltage.' },
-                { category: 'maintenance', title: 'Predictive Maintenance (RUL)', description: 'Using ANNs to accurately predict Remaining Useful Life (RUL) of drone batteries with ~3% error.' },
-                { category: 'design', title: 'Propulsion Optimization', description: 'AI algorithms analyze flight data to adjust engine parameters for peak performance.' },
-                { category: 'maintenance', title: 'Intelligent Energy Management', description: 'AI determines the most efficient power source to use in real-time based on flight conditions.' },
-                { category: 'design', title: 'Custom Prototyping', description: 'AI accelerates the design of custom propulsion systems by rapidly simulating various configurations.' },
-            ];
-
-            // --- Performance Chart ---
-            const ctx = document.getElementById('performanceChart').getContext('2d');
-            const performanceChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Energy Density (Wh/kg)', 'Flight Time (minutes)'],
-                    datasets: [{
-                        label: 'Optimized Al-Air (mAAB)',
-                        data: [325, 13.1],
-                        backgroundColor: 'rgba(79, 70, 229, 0.8)',
-                        borderColor: 'rgba(79, 70, 229, 1)',
-                        borderWidth: 1,
-                        borderRadius: 4,
-                    }, {
-                        label: 'Commercial Li-ion (mLIB)',
-                        data: [250, 4.5],
-                        backgroundColor: 'rgba(107, 114, 128, 0.7)',
-                        borderColor: 'rgba(107, 114, 128, 1)',
-                        borderWidth: 1,
-                        borderRadius: 4,
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: {
-                                color: '#e5e7eb'
-                            }
-                        },
-                        x: {
-                            grid: {
-                                display: false
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    if (context.parsed.y !== null) {
-                                        label += context.parsed.y;
-                                        if (context.dataIndex === 0) label += ' Wh/kg';
-                                        if (context.dataIndex === 1) label += ' min';
-                                    }
-                                    return label;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-
-            // --- Degradation Interaction ---
-            const degradationPaths = document.querySelectorAll('.degradation-path');
-            const detailsContainer = document.getElementById('degradation-details');
-
-            function updateDetails(pathId) {
-                const data = degradationData[pathId];
-                if (!data) return;
-
-                detailsContainer.innerHTML = `
-                    <div class="fade-in">
-                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">${data.title}</h3>
-                        <p class="text-gray-600 mb-4">${data.description}</p>
-                        <div class="bg-gray-100 p-3 rounded-lg text-center">
-                            <p class="text-sm text-gray-500">Key Reaction:</p>
-                            <p class="font-mono text-indigo-700 text-sm md:text-base">${data.equation}</p>
-                        </div>
-                    </div>
-                `;
-
-                degradationPaths.forEach(p => {
-                    p.classList.remove('active');
-                    if (p.id === pathId) {
-                        p.classList.add('active');
-                    }
-                });
-            }
-
-            degradationPaths.forEach(path => {
-                path.addEventListener('click', () => updateDetails(path.id));
-            });
-
-            // Initialize with the first path
-            updateDetails('path-anode');
-
-            // --- Tabs Interaction ---
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
-
-            tabButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const tabId = button.dataset.tab;
-
-                    tabButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-
-                    tabContents.forEach(content => {
-                        if (content.id === `tab-content-${tabId}`) {
-                            content.classList.remove('hidden');
-                            content.classList.add('fade-in');
-                        } else {
-                            content.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-            // Initialize first tab
-            document.querySelector('.tab-btn[data-tab="materials"]').classList.add('active');
-
-
-            // --- AI/ML Filter ---
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const aiListContainer = document.getElementById('ai-list');
-
-            function renderAiList(filter = 'all') {
-                aiListContainer.innerHTML = '';
-                const filteredApps = filter === 'all' 
-                    ? aiApplications 
-                    : aiApplications.filter(app => app.category === filter);
-                
-                if (filteredApps.length === 0) {
-                    aiListContainer.innerHTML = `<p class="text-center text-gray-500">No applications match this filter.</p>`;
-                    return;
-                }
-
-                filteredApps.forEach(app => {
-                    const item = document.createElement('div');
-                    item.className = 'bg-white p-4 rounded-lg shadow-sm border fade-in';
-                    item.innerHTML = `
-                        <h5 class="font-semibold text-indigo-700">${app.title}</h5>
-                        <p class="text-sm text-gray-600">${app.description}</p>
-                    `;
-                    aiListContainer.appendChild(item);
-                });
-            }
-
-            filterButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const filter = button.dataset.filter;
-                    filterButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-                    renderAiList(filter);
-                });
-            });
-
-            // Initial render
-            renderAiList();
-            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
-
-            // --- Mobile Navigation ---
-            const mobileNav = document.getElementById('mobile-nav');
-            mobileNav.addEventListener('change', (e) => {
-                window.location.hash = e.target.value;
-            });
-
-            // --- Active Nav Link on Scroll ---
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        navLinks.forEach(link => {
-                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
-                        });
-                    }
-                });
-            }, { rootMargin: "-50% 0px -50% 0px" });
-
-            sections.forEach(section => {
-                observer.observe(section);
-            });
-        });
-    </script>
 
 </body>
 </html>
